@@ -133,6 +133,7 @@ defmodule BuildDotZig.ZigInstaller do
   defp os do
     case :erlang.system_info(:os_type) do
       {:unix, :linux} -> "linux"
+      {:unix, :freebsd} -> "linux"
       {:unix, :darwin} -> "macos"
       {:win32, _} -> "windows"
       other -> Mix.raise("Unsupported os type: #{inspect(other)}")
@@ -146,6 +147,7 @@ defmodule BuildDotZig.ZigInstaller do
 
     cond do
       arch =~ "x86_64" -> "x86_64"
+      arch =~ "amd64" -> "x86_64"
       arch =~ "aarch64" -> "aarch64"
       # Erlang just returns "win32" for Windows, assume it's x86_64
       # TODO: what happens for Windows on ARM?
