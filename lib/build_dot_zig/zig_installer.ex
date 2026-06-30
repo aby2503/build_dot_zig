@@ -133,7 +133,7 @@ defmodule BuildDotZig.ZigInstaller do
   defp os do
     case :erlang.system_info(:os_type) do
       {:unix, :linux} -> "linux"
-      {:unix, :freebsd} -> "linux"
+      {:unix, :freebsd} -> "freebsd"
       {:unix, :darwin} -> "macos"
       {:win32, _} -> "windows"
       other -> Mix.raise("Unsupported os type: #{inspect(other)}")
